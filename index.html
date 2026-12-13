@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sergio Gómez Damas · satellite drag and space-weather data</title>
+<meta name="description" content="Sergio Gómez Damas: aerospace and telecom engineer working on satellite drag, thermospheric density and space-weather data.">
+<meta property="og:type" content="website"><meta property="og:title" content="Sergio Gómez Damas · satellite drag and space-weather data"><meta property="og:description" content="Aerospace and telecom engineer and MSc student at UPC, working on thermospheric density trends and the empirical models used for satellite drag, with eclipse and Moon astrophotography."><meta property="og:url" content="https://sergiogd112.github.io/"><meta property="og:image" content="https://sergiogd112.github.io/shared/img/og-eclipse.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Total solar eclipse of 12 August 2026 photographed by Sergio Gómez Damas: the Moon's black disc ringed by the white inner corona"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#000000"><link rel="canonical" href="https://sergiogd112.github.io/">
+<link rel="preload" href="shared/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="shared/fonts/manrope.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f3ef;--mute:#a8a29a;--line:#3a3632;--red:#ff5a3c;--card:#131210}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:4px}a:hover{color:#fff;text-decoration-thickness:2px}b{font-weight:600}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;min-height:min(86svh,720px);display:grid;align-items:end;background:#000}
+.hero picture{display:contents}
+.self h2{overflow-wrap:break-word;text-wrap:balance;font-size:clamp(30px,3.4vw,44px)}.nw{white-space:nowrap}
+.hero img{position:absolute;right:0;top:0;height:100%;width:min(64%,900px);object-fit:cover;object-position:50% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0,#000 64px,rgba(0,0,0,0) 22%),linear-gradient(0deg,#000 0,rgba(0,0,0,0) 30%);pointer-events:none}
+html{scroll-padding-top:calc(var(--hh,64px) + 8px)}
+.hero .in{position:relative;z-index:1;padding-top:40px;padding-bottom:clamp(28px,4vw,56px)}
+.hero .wrap>*{max-width:min(560px,44vw)}
+nav{position:sticky;z-index:20;top:0;border-bottom:1px solid transparent;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,calc((100% - 1240px)/2)) 10px;background:#000}
+nav .l{display:flex;flex-wrap:wrap;gap:0 6px;scrollbar-width:none}nav .l::-webkit-scrollbar{display:none}nav .l a{padding:0 8px;min-height:44px;display:inline-flex;align-items:center}nav a{text-decoration:none;color:#d6d0c8}nav .brand{color:var(--ink);font-weight:600}nav a:hover{color:var(--ink)}
+h1{font-weight:200;font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.04em;margin:0;max-width:11ch}
+h1,h2{overflow-wrap:break-word}h2{text-wrap:balance;font-weight:200;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px}
+h3{font-weight:600;font-size:18px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:64ch}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--mute);max-width:40ch;margin-top:18px}
+.mute{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8a837b;text-decoration:none;font-weight:600}.btn:hover{border-color:var(--ink);background:#1a1816}.btn.r:hover{background:#fff}
+.btn.r{background:var(--ink);color:#000;border-color:var(--ink)}
+.cred{position:absolute;z-index:1;right:max(5vw,16px);bottom:14px;font-size:13px;color:var(--mute);text-wrap:balance;max-width:min(440px,44vw);text-align:right}.cred span{white-space:nowrap}
+.plate{display:grid;grid-template-columns:clamp(120px,14vw,200px) minmax(0,1fr);gap:clamp(20px,4vw,64px);border-top:1px solid var(--line);padding-top:24px}
+.plate .n{font-size:14px;color:var(--mute)}
+.plate .n b{display:block;font-size:56px;font-weight:200;color:var(--ink);line-height:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+ul.c{list-style:none;padding:0;margin:0}ul.c li{padding:10px 0;border-top:1px solid var(--line)}
+.find li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:2px}
+.self{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.self img{width:100%;height:auto;max-width:320px;aspect-ratio:4/5;object-fit:cover;object-position:100% 30%;display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:719px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);padding:20px}
+.card .m{font-size:13px;color:var(--mute)}.card.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-bottom:24px}
+.ph figure{margin:0}.ph .fr{display:grid;place-items:center;background:#000;border:1px solid var(--line)}.ph img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}.ph img.nat{width:min(100%,var(--nat))}
+.ph figcaption,.ph2 figcaption{font-size:14px;color:var(--mute);margin-top:8px;flex:1;display:flex;flex-direction:column}.ph2 .full{margin-top:auto;align-self:flex-start}.ph .full{align-self:flex-start}.ph figcaption b,.ph2 figcaption b{display:block;color:var(--ink);font-weight:600}.ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-top:12px}.ph2 figure{margin:0;display:flex;flex-direction:column}.ph2 img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:#000;border:1px solid var(--line)}@media(max-width:600px){.ph2{grid-template-columns:minmax(0,1fr)}}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row .w{color:var(--mute);font-variant-numeric:tabular-nums}.row.lg .w{color:var(--ink);font-weight:600}.row.lg b{font-weight:400}.row small{white-space:pre-line;display:block;color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px}
+.small{font-size:13px;color:var(--mute)}
+.rtop{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(20px,3vw,44px);align-items:start;margin-top:16px}.rtop .res{margin-top:0}.rtop .trendfig{margin-top:22px}
+.trendfig{margin:0;border:1px solid var(--line);background:var(--card);padding:14px 16px}.trendfig figcaption{margin-top:8px}
+.cvh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin-bottom:24px}.cvh h2{margin:0;font-size:clamp(30px,3.4vw,46px)}
+#mail{overflow-wrap:anywhere;font-size:clamp(17px,4.4vw,22px)}#mail a{display:inline-flex;align-items:center;min-height:44px}.totop{display:inline-block;padding:10px 0;white-space:nowrap}.card p.small a{display:inline-block;padding:11px 0}.card h3 a{display:inline-block;padding:9px 0}.card h3{margin:4px 0 8px}.card h3:has(a){margin:-6px 0 0}
+.skip{position:fixed;left:16px;top:-80px;z-index:40;background:var(--ink);color:#000;padding:10px 14px;border-radius:8px}.skip:focus{top:8px}.skip:hover{color:#000}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.nav-target:focus{outline:none}.nav-target:focus-visible{outline:3px solid var(--red);outline-offset:6px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.res{font-size:clamp(20px,1.9vw,24px);line-height:1.3;font-weight:400;border-left:3px solid var(--red);padding-left:16px;max-width:36ch;margin:16px 0 0}
+.avail{font-size:14px;color:var(--mute);margin:12px 0 0}.ql{font-size:14px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.ql a{display:inline-block;padding:10px 0}.hfind{font-size:15px;line-height:1.5;margin:12px 0 0;max-width:46ch}
+.why{font-size:17px;margin:12px 0 0;max-width:64ch}.detail{font-size:15px;color:var(--mute);margin:12px 0 0;max-width:72ch}
+@media(min-width:521px){details.how>summary{display:none!important}}details.how>summary{list-style:none;cursor:pointer;margin:0 0 6px;min-height:44px;display:flex;align-items:center;color:var(--ink)}details.how>summary span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}details.how>summary::-webkit-details-marker{display:none}details.how>summary::after{content:"+";margin-left:10px;color:var(--red)}details.how[open]>summary::after{content:"−"}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:12px}.proc figure{margin:0}.proc img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;background:#000;border:1px solid var(--line)}.proc figcaption{font-size:13px;color:var(--mute);margin-top:8px}.proc figcaption b{display:block;color:var(--ink);font-size:14px}
+nav.stuck{border-bottom-color:var(--line)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.full{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.proc figure{display:flex;flex-direction:column}.proc figcaption{flex:1;display:flex;flex-direction:column}.proc .full{margin-top:auto;align-self:flex-start}
+.tag{position:relative;padding-left:18px;font-size:clamp(15px,1.3vw,17px);font-weight:600;color:var(--ink);margin:14px 0 0;max-width:46ch}.tag .t2{display:block;font-weight:400;color:var(--mute)}.tag .seg{display:block;white-space:normal}.tag .sep{display:none}.tag::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ph figure{display:flex;flex-direction:column}.ph figure.eonly{display:none}.ph .fr{aspect-ratio:1}.ph .full{margin-top:auto}.card:not(.wide){display:flex;flex-direction:column}.card:not(.wide) .chips{margin-top:auto;padding-top:10px}@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px){.cv{grid-template-columns:minmax(0,1fr)}.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.self img{max-width:300px}.plate{grid-template-columns:minmax(0,1fr);gap:8px}.plate .n b{display:inline;font-size:28px;margin-right:10px}.two{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:521px) and (max-width:900px){.self{grid-template-columns:200px minmax(0,1fr)}.self img{max-width:200px}}
+@media(max-width:1000px),(orientation:landscape) and (max-height:560px){.hero{min-height:0;display:flex;flex-direction:column;align-items:stretch}.hero::after{display:none}nav .l a{white-space:nowrap;flex:none}.hero img{order:1;position:relative;display:block;width:min(100%,44svh);height:auto;aspect-ratio:1;margin:0 auto;object-position:50% 50%;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}.cred{order:2;position:relative;right:auto;bottom:auto;display:block;text-align:center;max-width:none;margin-top:6px;padding:0 max(5vw,16px)}.hero .in{order:3;padding-top:4px;padding-bottom:28px}.hero .wrap>*{max-width:44rem}h1{max-width:none}}
+/* stacked hero on laptops and landscape tablets: a smaller photo keeps the buttons in the first screen */
+@media(min-width:701px) and (max-width:1000px){.hero img{width:min(100%,34svh)}}
+@media(min-width:1120px){.rtop{grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);grid-template-rows:auto 1fr}.rtop .l1{grid-column:1;grid-row:1}.rtop .trendfig{grid-column:2;grid-row:1/3;margin-top:0}.rtop .l2{grid-column:1;grid-row:2}.rtop .why{margin-top:16px}}@media(forced-colors:active){.trendfig{--tp-ink:CanvasText;--tp-mute:CanvasText;--tp-accent:Highlight;--tp-line:CanvasText;--tp-bg:Canvas}}
+nav>.brand{min-height:44px;display:inline-flex;align-items:center}.bs{display:none}@media(max-width:820px){nav{justify-content:center;gap:0}.bf{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bs{display:inline}nav>.brand{padding:0 8px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.04em}nav .l{display:contents}}
+@media(max-width:700px){h1,h2,.plate .n b{font-weight:300}h1{font-size:40px}.hero img{width:min(100%,30svh)}.cred{font-size:12px;margin-top:2px}.lead{font-size:16px;margin-top:12px}nav{font-size:14px;padding-top:calc(2px + env(safe-area-inset-top,0px));padding-bottom:2px;padding-left:8px;padding-right:8px}nav .l{justify-content:center;gap:0;font-size:14px}nav .l a{padding:0 7px;white-space:nowrap;min-height:44px}.btn{padding:0 16px}@media(max-width:400px){.hero .btns{gap:6px}.hero .btn{padding:0 10px}}.cred{margin-bottom:10px}}
+@media(max-width:520px){.self img{max-width:none}.self{grid-template-columns:88px minmax(0,1fr);align-items:center;gap:14px 16px}.self>div{display:contents}.self picture{display:block;width:88px}.self img{width:88px;height:88px;aspect-ratio:1;border-radius:50%}.self h2{font-size:24px;margin:0}.self #about{grid-column:1/-1}}
+@media(max-width:400px){nav .l a,nav>.brand{padding:0 5px}}
+@media(max-width:340px){nav{font-size:13px}nav .l a,nav>.brand{padding:0 4px}}
+@media(max-width:700px){#short{display:none}.hero img{width:min(100%,27svh)}}@media(max-width:520px) and (max-height:760px){.hero img{width:min(100%,22svh)}}
+@media(orientation:landscape) and (max-height:560px) and (min-width:600px){.hero{display:grid;grid-template-columns:min(36vw,62svh) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;align-items:start}.hero img{grid-column:1;grid-row:1;width:calc(100% - max(5vw,16px));margin:8px 0 0 max(5vw,16px)}.cred{grid-column:1;grid-row:2;text-align:left;padding:0 0 0 max(5vw,16px)}.hero .in{grid-column:2;grid-row:1/3;padding-top:8px;padding-left:16px}#short{display:none}h1{font-size:44px}.hfind{display:block;margin-top:10px}.tag{margin-top:8px}}
+@media(max-width:520px){.ph{gap:12px}.row{grid-template-columns:minmax(0,1fr);gap:2px}.row.lg{grid-template-columns:104px minmax(0,1fr);gap:12px}}
+@media(max-width:400px) and (max-height:700px){.hero img{width:min(100%,16svh)!important;height:auto!important}.hfind{font-size:14px;line-height:1.45;margin-top:8px}.hero .btns{margin-top:12px}}@media(max-width:340px) and (max-height:700px){.hero img{width:min(100%,13svh)!important}.hero h1{font-size:36px}.hfind{font-size:13px}.hero .btns{flex-wrap:nowrap}.hero .btn{font-size:13px;padding:0 9px;white-space:nowrap}}
+/* short screens: keep both hero actions in the first screen */
+@media(min-width:701px) and (max-width:1000px){#short{display:none}}@media(min-width:701px) and (max-width:1000px) and (max-height:760px){.hero img{width:min(100%,30svh)}}
+@media(min-width:1001px) and (max-height:760px){h1{font-size:clamp(44px,min(6.4vw,10.5svh),92px)}.hero .in{padding-top:24px}#short{font-size:18px;margin-top:14px}}
+@media(max-width:400px) and (max-height:600px){.ph figure.eonly{display:flex}.hero img,.hero .cred{display:none!important}.hero .in{padding-top:14px}}
+@media print{#prc,#s19i{break-after:avoid}.ph .fr{aspect-ratio:auto}:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#444;--line:#ccc;--card:#fff;--red:#c43218}body,.hero,nav{background:#fff;color:#111}nav,.skip,.hero::after,.hero .btns,.totop,details.how>summary,.ql,.full{display:none!important}#tl,#fl{display:block}#tl .btn,#fl .btn{display:block;min-height:0;padding:2px 0;border:0;background:none;color:#111}.self{break-inside:avoid}.self img{max-width:50mm}#cvl{display:none!important}.ph .fr{background:none;border:0;display:block;place-items:normal}.hfind{display:block!important}#short{display:block!important}.tag::before,.find li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}footer p:last-child{margin-bottom:0}.ph2 img{max-width:60mm}.card p.small a{display:inline}#tl a::after,#fl a::after,.card a[data-u]::after,#an a::after{overflow-wrap:anywhere}.card,#an li{overflow-wrap:anywhere}#mail a{display:inline}.hero{min-height:0;display:flex;flex-direction:column}.hero picture,.hero img{order:-1}.hero img{position:static;display:block;width:45mm;height:45mm;-webkit-mask-image:none;mask-image:none;margin:0 0 0 max(5vw,16px)}.cred{order:0;position:static;margin:2mm 0 4mm;display:block;text-align:left;padding:0 max(5vw,16px)}.hero .in{padding-top:0}.band{padding-block:5mm}.trendfig{--tp-ink:#111;--tp-mute:#444;--tp-accent:#c43218;--tp-line:#ccc;--tp-bg:#fff}figure,.card,.row,li,.res{break-inside:avoid}h2,h3,.plate .n{break-after:avoid}.plate{display:block}.plate .n{margin-bottom:2mm}.hero .in{order:1}.hero .wrap>*{max-width:none}.ph img,.ph img.nat,.proc img{max-width:60mm}.chips span{color:#111}a{text-decoration:none}footer{padding-bottom:0!important}#tl a::after,#fl a::after,.card a[data-u]::after,#an a::after{content:" (" attr(data-u) ")";font-size:9pt;font-weight:400;color:#444}}
+
+/* Solar board 3D sketch */
+.sb3d{margin:8px 0 30px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+.sb3d .stage{position:relative;aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 30%,#1c1916 0,#090807 72%);border:1px solid var(--line);overflow:hidden}
+.sb3dc{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}.sb3dc:active{cursor:grabbing}.sb3dc:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.sbfb{position:absolute;left:16px;right:16px;bottom:12px;margin:0;color:var(--mute)}.sbclk{position:absolute;left:12px;top:10px;margin:0;font-size:13px;color:var(--mute);pointer-events:none;font-variant-numeric:tabular-nums}.sbclk.on{color:var(--ink)}.sbclk.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px}
+.sbtg,.parts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tg,.parts button{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}
+.tg[aria-pressed=true],.parts button[aria-pressed=true]{border-color:var(--red);background:rgba(255,90,60,.16)}.tg:hover,.parts button:hover{border-color:var(--ink)}
+.sbh{margin:0 0 8px;font-size:15px;font-weight:600}.sbcap{font-size:15px;margin:2px 0 0;min-height:5em}
+@media(max-width:900px){.sb3d{grid-template-columns:minmax(0,1fr)}.sbcap{min-height:0}}
+/* console drawer, toast and easter-egg effects */
+.con{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(560px,calc(100vw - 32px));height:min(400px,62svh);display:flex;flex-direction:column;background:#0b0a09;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.75);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.con[hidden]{display:none}.conbar{display:flex;align-items:center;justify-content:space-between;padding-left:14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:13px}
+.conbar button{background:none;border:0;color:var(--ink);font:24px/1 system-ui,sans-serif;min-width:44px;min-height:44px;cursor:pointer}
+.con .out{flex:1;overflow:auto;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6d0c8}.con .out:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.con .out .c{color:var(--ink);font-weight:700}.con .out .g{color:var(--red)}.con .out .e{color:#ffa08c}.con .out a{color:var(--ink)}
+.con .in{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:4px 6px 4px 14px}.con .in:focus-within{box-shadow:inset 0 0 0 2px var(--red)}
+.con .in label{color:var(--red)}.con .in input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;min-height:44px;outline:none}
+.con .run{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);min-height:40px;padding:0 12px;cursor:pointer}
+@media(max-width:600px){.con{left:0;right:0;bottom:0;width:auto;height:min(62svh,460px);border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+.conb{font:inherit;color:var(--ink);background:none;border:0;padding:10px 0;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;cursor:pointer}kbd{font:13px ui-monospace,monospace;border:1px solid var(--line);padding:0 5px;border-radius:4px}
+@media(hover:none){.kbh{display:none}}
+.toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:560px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:#000;font-weight:600;padding:12px 18px;border-left:4px solid var(--red);transform:translateY(150%);visibility:hidden;transition:transform .35s ease,visibility 0s linear .35s}
+.toast.show{transform:none;visibility:visible;transition:transform .35s ease,visibility 0s}.con:not([hidden])~.toast{bottom:auto;top:calc(var(--hh,60px) + 10px);transform:translateY(-250%)}.con:not([hidden])~.toast.show{transform:none}
+.toast button{flex:none;background:none;border:0;font:24px/1 system-ui,sans-serif;color:#000;min-width:44px;min-height:44px;margin:-12px -16px -12px 0;cursor:pointer}.toast button:focus-visible{outline-color:#000}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:45;transition:opacity .6s}.flash.on{opacity:.85;transition:none}
+.bub{position:fixed;bottom:-40px;z-index:44;border-radius:50%;border:2px solid rgba(245,243,239,.75);pointer-events:none;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-115vh) translateX(var(--dx))}}
+@media(prefers-reduced-motion:reduce){.toast,.toast.show,.con:not([hidden])~.toast{transition:none}}
+@media print{.con,.toast,.flash,.bub,.sb3d,#conp{display:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Primary" id="nav"><a class="brand" href="#top"><span class="bs">SGD</span><span class="bf">S. Gómez Damas</span><span class="vh">, back to top</span></a><span class="l"><a href="#research">Research</a><a href="#about-me">About</a><a href="#projects">Projects</a><a href="#solar">Solar&nbsp;board</a><a href="#cv">CV</a><a href="#sky">Photos</a><a href="#contact">Contact</a></span></nav>
+<main id="main">
+<header class="hero">
+  <picture><source media="(max-width:1000px)" srcset="shared/img/eclipse-2026-tight.jpg" width="960" height="960"><img src="shared/img/eclipse-2026.jpg" width="1600" height="1600" fetchpriority="high" alt="Total solar eclipse of 12 August 2026: the Moon's black disc surrounded by the white inner corona"></picture>
+  <div class="band in"><div class="wrap">
+    <h1 id="nm"></h1>
+    <p class="tag" id="tagl"></p>
+    <p class="lead" id="short"></p>
+    <p class="hfind" id="hfind"></p>
+    <div class="btns"><a class="btn r" href="#research">See my research</a><a class="btn" id="cvb" href="#">Europass CV (PDF)</a></div>
+    <p class="ql" id="ql"></p>
+    <p class="avail" id="avail"></p>
+  </div></div>
+  <span class="cred">Total solar eclipse, <span>12 August 2026</span>. <span>Photo © Sergio Gómez Damas</span></span>
+</header>
+<section class="band" id="research"><div class="wrap plate"><div class="n"><b>01</b> Research</div><div>
+  <h2 id="tt"></h2><div class="rtop"><div class="l1"><p class="res" id="thl"></p><p class="why" id="tgap"></p><p class="why" id="twhy"></p><p class="detail" id="tres"></p></div><div class="l2"><p class="small" id="tk" style="margin-top:16px"></p><div class="btns" id="tl"></div></div><figure class="trendfig"><div id="trend"></div><figcaption class="small" id="trcap"></figcaption></figure></div>
+  <div class="two" style="margin-top:28px"><div><h3>The question</h3><p id="tq"></p><h3 style="margin-top:18px">Data and methods</h3><details class="how" id="howd" open><summary><span id="hows">Hide details<span class="vh"> of data and methods</span></span></summary><ul class="c" id="tm"></ul></details></div><div><h3>What I found</h3><ul class="c find" id="tf"></ul><p style="margin-top:14px" id="tn"></p></div></div>
+  <p class="small" style="margin-top:16px" id="tc"></p>
+</div></div></section>
+
+<section class="band" id="about-me"><div class="wrap plate"><div class="n"><b>02</b> About</div><div class="self">
+  <picture><source media="(max-width:520px)" srcset="shared/img/portrait-face.jpg" width="400" height="400"><img id="pimg" src="shared/img/portrait.jpg" width="1000" height="944" alt="" loading="lazy"></picture>
+  <div><h2 id="roleh"></h2><div id="about"></div></div>
+</div></div></section>
+
+<section class="band" id="projects"><div class="wrap plate"><div class="n"><b>03</b> Projects</div><div><h2>Code, data and hardware</h2><div class="cards" id="cards"></div></div></div></section>
+
+
+
+
+
+<section class="band" id="solar"><div class="wrap plate"><div class="n"><b>04</b> Solar board</div><div><h2>A concept for a low-cost solar radio receiver network</h2><p class="mute" id="sbtag"></p>
+  <figure class="sb3d" id="sb3d" aria-labelledby="sbh3">
+    <div class="stage" id="sbstage"><p class="sbfb small" id="sbfb">The 3D model loads when this section comes into view.</p></div>
+    <figcaption>
+      <h3 class="sbh" id="sbh3">One unit, from my design study</h3>
+      <p class="small mute hintp" style="margin:0 0 12px">The CAD models of the two candidate boards, with the front end as a placement plan. Drag to turn the unit<span class="kbh">, or focus it and use the arrow keys</span>.</p>
+      <div class="sbtg" role="group" aria-label="Candidate design"><button type="button" class="tg" id="vc1" aria-pressed="true">C1 · PTFE board</button><button type="button" class="tg" id="vb1" aria-pressed="false">B1 · FR-4 board</button></div>
+      <ul class="parts" id="sbparts" aria-label="Parts"></ul>
+      <p class="sbcap" id="sbcap" aria-live="polite"></p>
+    </figcaption>
+  </figure><div class="two">
+  <div><div id="sbt"></div><p class="small" style="margin:14px 0 0" id="sbsl"></p><div class="chips" id="sbs"></div></div>
+  <div><h3>Why it matters</h3><p id="sbwhy"></p><h3 style="margin-top:20px">Open engineering questions</h3><ul class="c" id="sbq"></ul></div>
+</div></div></div></section>
+
+<section class="band" id="cv"><div class="wrap plate"><div class="n"><b>05</b> CV</div><div>
+  <div class="cvh"><h2 style="margin:0">Education, experience and skills</h2><a class="btn" id="cvl" href="#">Europass CV (PDF)</a></div>
+  <div class="cv"><div><h3>Education</h3><div id="ed"></div><h3 style="margin-top:20px">Experience</h3><div id="ex"></div></div><div><h3>Awards</h3><div id="aw"></div><h3 style="margin-top:20px">Languages</h3><div id="lg"></div><h3 style="margin-top:20px">Skills</h3><div id="sk"></div></div></div>
+  <p class="small" style="margin-top:16px" id="int"></p>
+</div></div></section>
+
+<section class="band" id="sky"><div class="wrap plate"><div class="n"><b>06</b> Photos</div><div><h2>Astrophotography</h2><div class="ph" id="phs"></div><h3 id="prt"></h3><p class="mute" id="prc"></p><p class="small" style="margin:-6px 0 0" id="prf"></p><div class="proc" id="proc"></div><h3 style="margin-top:32px" id="s19t"></h3><p class="mute" id="s19i"></p><div class="ph2" id="ph2"></div><h3 style="margin-top:32px">Related sky project</h3><ul class="c" id="an"></ul></div></div></section>
+</main>
+<footer class="band" id="contact"><div class="wrap plate"><div class="n"><b>07</b> Contact</div><div class="two"><div><h2>Write to me</h2><p id="seek"></p><p class="small" id="loc"></p></div><div><p id="mail"></p><div class="btns" id="fl"></div><p class="small" id="conp" style="margin-top:14px">Prefer a terminal? <button type="button" class="conb" id="conb">Open the console</button><span class="kbh"> or press <kbd>`</kbd></span>.</p><p class="small" style="margin-top:8px">© 2026 Sergio Gómez Damas. All photographs are my own. <a class="totop" href="#top">Back to top&nbsp;<span aria-hidden="true">↑</span></a></p></div></div></div></footer>
+<div class="con" id="con" role="dialog" aria-modal="false" aria-labelledby="conh" hidden>
+  <div class="conbar"><span id="conh">Console · sergio@ground-station</span><button type="button" id="conx" aria-label="Close the console">×</button></div>
+  <div class="out" id="out" tabindex="0" role="region" aria-label="Console output"></div>
+  <p class="vh" id="cstat" aria-live="polite"></p>
+  <form class="in" id="cform" autocomplete="off"><label for="cmd">$</label><input id="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help" enterkeyhint="go" aria-label="Console command"><button class="run" type="submit">Run</button></form>
+</div>
+<div class="toast" id="toast"><span id="tmsg" role="status" aria-live="polite"></span><button type="button" id="tx" aria-label="Dismiss message">×</button></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<script src="shared/content.js"></script>
+<script src="shared/nav.js"></script>
+<script src="shared/trend.js"></script>
+<script>
+{
+const P=window.PROFILE,E=window.esc,$=i=>document.getElementById(i);
+$('nm').textContent=P.name;{const [t1,...rest]=P.tagline.split(' · ');$('tagl').innerHTML=`<span class="t1">${E(t1).replace('space-weather','<span class="nw">space-weather</span>')}</span><span class="t2">${rest.map((t,i)=>`<span class="seg">${E(i?t:t[0].toUpperCase()+t.slice(1))}</span>`).join('<span class="sep" aria-hidden="true"> · </span>')}</span>`}$('hfind').textContent=P.thesis.leadShort;$('tgap').textContent=P.thesis.modelGap;$('roleh').textContent=P.role;$('avail').textContent=P.avail;$('tres').textContent=P.thesis.caveat;$('thl').textContent=P.thesis.headline;$('twhy').textContent=P.thesis.why;$('loc').textContent='Based in '+P.location+'.';
+$('ql').innerHTML=`<span>${E(P.location)}</span>`+[['Email','mailto:'+P.links.email],['LinkedIn',P.links.linkedin],['GitHub',P.links.github]].map(([l,h])=>`<span aria-hidden="true">·</span><a href="${E(h)}">${l}</a>`).join('');
+{const mq=matchMedia('(max-width:520px)'),d=$('howd'),set=()=>{d.open=!mq.matches};set();mq.addEventListener('change',set);const hs=()=>$('hows').innerHTML=(d.open?'Hide':'Show')+' details<span class="vh"> of data and methods</span>';hs();d.addEventListener('toggle',hs)}{const mq=matchMedia('(max-width:520px)'),pa=()=>$('pimg').alt=mq.matches?P.portrait.faceAlt:P.portrait.alt;pa();mq.addEventListener('change',pa)}$('cvl').href='shared/'+P.links.cv;$('short').textContent=P.short;$('cvb').href='shared/'+P.links.cv;
+$('about').innerHTML=P.about.filter((_,i)=>i!==1).map(t=>`<p>${E(t)}</p>`).join('');
+const T=P.thesis;$('tt').textContent=T.heading;$('tk').innerHTML=`<i>${E(T.title)}</i>. ${E(T.kind)}. ${E(T.advisors)}.`;$('tq').textContent=T.question;
+$('tm').innerHTML=T.method.map(x=>`<li>${E(x)}</li>`).join('');$('tf').innerHTML=T.findings.map(x=>`<li>${E(x)}</li>`).join('');$('tn').textContent=T.next;
+$('tl').innerHTML=T.links.map((l,i)=>`<a class="btn ${i?'':'r'}" href="${E(l.href)}" data-u="${E(l.href)}">${E(l.label)}</a>`).join('');$('tc').textContent=T.credits;$('trcap').textContent=T.trendNote;window.trendPlot($('trend'),{ink:'#f5f3ef',mute:'#a8a29a',accent:'#ff5a3c',line:'#3a3632',bg:'#131210',font:'Manrope,system-ui,sans-serif'});
+const sb=P.projects.find(p=>p.id==='solar-board');$('sbtag').textContent=`${sb.title} · ${sb.year}`;$('sbt').innerHTML=sb.paras.map(t=>`<p>${E(t)}</p>`).join('');$('sbsl').textContent=sb.stackLabel+':';$('sbs').innerHTML=sb.stack.map(s=>`<span>${E(s)}</span>`).join('');$('sbwhy').textContent=sb.why;$('sbq').innerHTML=sb.questions.map(q=>`<li>${E(q)}</li>`).join('');
+$('cards').innerHTML=[...P.projects.filter(p=>p.id!=='solar-board'),P.projects.find(p=>p.id==='solar-board')].map(p=>p.id==='solar-board'?`<article class="card wide"><div class="m">${E(p.tag)} · ${E(p.year)}</div><h3><a href="#solar">${E(p.title)}: design and open questions&nbsp;<span aria-hidden="true">↓</span></a></h3><p style="font-size:15px;margin:0" class="mute">${E(p.summary)}</p></article>`:`<article class="card"><div class="m">${E(p.tag)} · ${E(p.year)}</div><h3>${p.href?`<a href="${E(p.href)}" data-u="${E(p.href)}">${E(p.title)}</a>`:E(p.title)}</h3><p style="font-size:15px" class="mute">${E(p.text)}</p><div class="chips">${p.stack.map(s=>`<span>${E(s)}</span>`).join('')}</div>${p.href2?`<p class="small" style="margin:6px 0 0"><a href="${E(p.href2.href)}" data-u="${E(p.href2.href)}">${E(p.href2.label)}</a></p>`:''}</article>`).join('');
+{const nv=$('nav'),hh=()=>document.documentElement.style.setProperty('--hh',nv.offsetHeight+'px');new ResizeObserver(hh).observe(nv);hh();addEventListener('scroll',()=>nv.classList.toggle('stuck',scrollY>8),{passive:true})}
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open?1:0;d.open=true}));addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=d.dataset.was==='1'}));
+const full=(h,t,v)=>`<a class="full" href="shared/${E(h)}" target="_blank" rel="noopener">${v?E(v):'Full size'}<span class="vh">${v?'':': '+E(t)} (opens in a new tab)</span>&nbsp;<span aria-hidden="true">↗</span></a>`;
+$('phs').innerHTML=P.photos.map(f=>`<figure${f.id==='eclipse'?' class="eonly"':''}><div class="fr"><img${f.w<600?` class="nat" style="--nat:${f.w}px"`:''} src="shared/${E(f.src)}" alt="${E(f.alt)}" width="${f.w||1200}" height="${f.h||1200}" loading="lazy"></div><figcaption><b>${E(f.title)}</b> <span>${E(f.text)}</span>${full(f.src,f.title)}</figcaption></figure>`).join('');
+const PR=P.process;$('prt').textContent=PR.title;$('prc').textContent=PR.camera;{const ec=P.photos.find(f=>f.id==='eclipse');$('prf').innerHTML=full(ec.src,'','Full size: finished eclipse photo')}
+{const K=P.skies2019;$('s19t').textContent=K.title;$('s19i').textContent=K.intro;$('ph2').innerHTML=K.photos.map(f=>`<figure><img src="shared/${E(f.src)}" alt="${E(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy"><figcaption><b>${E(f.title)}</b> <span>${E(f.text)}</span>${full(f.src,f.title)}</figcaption></figure>`).join('')}$('proc').innerHTML=PR.steps.map((st,i)=>`<figure><img src="shared/${E(st.img)}" alt="${E(st.alt||st.title)}" width="600" height="600" loading="lazy"><figcaption><b>${i+1}. ${E(st.title)}</b><span>${E(st.text)}</span>${full(st.img,st.title)}</figcaption></figure>`).join('');
+$('an').innerHTML=P.astroNotes.map(n=>`<li><b>${E(n.year)}</b> · ${E(n.text)} ${n.href?`<a href="${E(n.href)}" data-u="${E(n.href)}">${E(n.linkLabel)}</a>`:''}</li>`).join('');
+const row=(w,a,b,c,k='')=>`<div class="row ${k}"><span class="w">${E(w)}</span><span><b>${E(a)}</b>${b?`<small>${E(b)}</small>`:''}${c?`<small>${E(c)}</small>`:''}</span></div>`;
+$('ed').innerHTML=P.education.map(e=>row(e.when,e.what,e.where,e.note)).join('');$('ex').innerHTML=P.experience.map(e=>row(e.when,e.what,e.where,e.note)).join('');
+$('aw').innerHTML=P.awards.map(a=>row(a.year,a.text,'','','aw')).join('');$('lg').innerHTML=P.languages.map(l=>row(l.lang,l.level,'','','lg')).join('');
+$('sk').innerHTML=P.skills.map(s=>`<div class="row" style="grid-template-columns:1fr"><span><b>${E(s.group)}</b><small>${s.items.map(E).join(' · ')}</small></span></div>`).join('');
+$('int').textContent='Outside work: '+P.interests;$('seek').textContent=P.seeking;
+$('mail').innerHTML=`<a href="mailto:${E(P.links.email)}">${E(P.links.email)}</a>`;
+$('fl').innerHTML=[['LinkedIn',P.links.linkedin,P.links.linkedin],['GitHub',P.links.github,P.links.github],['Europass CV (PDF)','shared/'+P.links.cv,'https://sergiogd112.github.io/shared/'+P.links.cv]].map(([l,h,u])=>`<a class="btn" href="${E(h)}" data-u="${E(u)}">${l}</a>`).join('');
+}
+</script>
+<script>
+{
+const P=window.PROFILE,E=window.esc,$=i=>document.getElementById(i),T=P.thesis,SB=P.projects.find(p=>p.id==='solar-board');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Solar board 3D sketch ---------- */
+const PARTS=[
+  {id:'f107',label:'2.8 GHz array',text:{c1:'2.8 GHz array (F10.7): four printed patches of about 40 × 30 mm in a 1 × 4 row, two per half. Each half is combined on the board and goes to its own receiver input; the row gives the 16° east–west beam drawn in red.',b1:'2.8 GHz array (F10.7): four printed patches of about 33 × 22 mm in a 1 × 4 row, two per half, each with its own low-noise amplifier right at the feed. The row gives the 16° east–west beam drawn in red.'}},
+  {id:'f30',label:'1.0 GHz patches',text:{c1:'1.0 GHz antenna (F30): two printed dual-mode patches, 1000 MHz on one mode and GNSS L5 (1176 MHz) on the other, a candidate way to monitor the antenna’s drift.',b1:'1.0 GHz antenna (F30): two wide printed patches of about 180 × 66 mm, F30 on the main mode and GNSS L5 (1176 MHz) on a weaker second mode, a candidate way to monitor the antenna’s drift.'}},
+  {id:'mon',label:'Burst monitor',text:'Burst monitor: a separate 2.8 GHz patch that flags solar radio bursts, so a burst is not taken for the daily level.'},
+  {id:'gnss',label:'GNSS patch',text:'GNSS L1 patch: time and position for each unit, so readings from the whole network line up.'},
+  {id:'fe',label:'Front end',text:{c1:'Front end, under the board: per half, a calibration switch that alternates the antenna with ambient and heated reference loads and a correlated noise source, a phase switch, filters and a low-noise amplifier.',b1:'Front end, under the board: an amplifier at every patch feed with calibration noise injected at each input through micro-coax jumpers, then the calibration switch with ambient and heated reference loads, filters and a second amplifier.'}},
+  {id:'sdr',label:'SDR and controller',text:'Back end: a LibreSDR samples the west and east halves on its two inputs, switching between bands; a Pico 2 reads the temperature sensors and drives the load heaters. One PoE cable brings power and the network.'},
+  {id:'box',label:'Enclosure and mount',text:{c1:'A 3D-printed ASA tray with a radome lid 12 mm above the patches and a breather vent, on a pole mount tilted at the site’s latitude.',b1:'A sealed, gasketed 3D-printed tray with a desiccant breather (the FR-4 board must stay dry), on a pole mount tilted at the site’s latitude.'}},
+];
+const VAR={c1:'C1, the lower-risk candidate: a 2-layer PTFE board, 340 × 210 mm, in a vented 3D-printed tray.',b1:'B1, the all-FR-4 candidate: a 3.2 mm 4-layer board, 400 × 200 mm, in a sealed tray.'};
+const OVER='No moving parts: the unit is tilted at the site’s latitude so the board faces the celestial equator, and the Sun drifts through the 2.8 GHz beam around local noon every day (dashed: its path at the equinox). Select a part to see what it does.';
+let ctl=null,part=null,vr='c1';
+$('sbparts').innerHTML=PARTS.map(p=>`<li><button type="button" data-p="${p.id}" aria-pressed="false">${E(p.label)}</button></li>`).join('');
+const cap=$('sbcap'),ptext=p=>typeof p.text==='string'?p.text:p.text[vr];
+const sbCap=()=>{cap.textContent=part?ptext(PARTS.find(p=>p.id===part)):VAR[vr]+' '+OVER};sbCap();
+function sbSelect(id){part=part===id?null:id;document.querySelectorAll('#sbparts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===part));sbCap();if(ctl)ctl.select(part)}
+function sbVariant(v){vr=v;$('vc1').setAttribute('aria-pressed',v==='c1');$('vb1').setAttribute('aria-pressed',v==='b1');sbCap();if(ctl){const fb=$('sbfb');ctl.show(v).catch(()=>{if(fb)fb.textContent='This model could not load.'})}}
+$('sbparts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sbSelect(b.dataset.p)});
+$('vc1').addEventListener('click',()=>sbVariant('c1'));$('vb1').addEventListener('click',()=>sbVariant('b1'));
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let sbStarted=false;function sbStart(){if(sbStarted)return;sbStarted=true;const fb=$('sbfb');fb.textContent='Loading the 3D model…';
+  load('shared/vendor/three.min.js').then(()=>Promise.all([load('shared/vendor/GLTFLoader.js'),load('shared/solarboard3d.js')])).then(()=>{ctl=window.SolarBoard3D.mount($('sbstage'),{models:{c1:'shared/models/solarboard-c1.glb',b1:'shared/models/solarboard-b1.glb'}});
+    if(!ctl){fb.textContent='The 3D view needs WebGL, which is off in this browser. The parts list still describes the unit.';return}
+    const c=ctl.canvas;c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label','3D model of a Solar board unit: a printed antenna board in a weatherproof tray on a pole mount, tilted to face the celestial equator, with its 2.8 GHz beam and the Sun’s daily path. Drag or use the arrow keys to turn it.');
+    return ctl.show(vr).then(()=>{fb.remove();ctl.select(part)})}).catch(()=>{fb.textContent='The 3D model could not load. The parts list still describes the unit.'})}
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();sbStart()}},{rootMargin:'500px'}).observe($('sb3d'));else sbStart();
+
+/* ---------- toast and easter eggs ---------- */
+const EGGS=['swim','captain','flare','sudo','ring'];
+let found=new Set((store.get('sgd-v4-eggs')||'').split(',').filter(k=>EGGS.includes(k)));
+let tT,tMs=0,tPrev=null;const tHide=()=>{clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('show'),tMs)};
+function toast(msg){const t=$('toast'),m=$('tmsg'),ae=document.activeElement;if(!t.contains(ae))tPrev=ae;t.classList.add('show');m.textContent='';setTimeout(()=>m.textContent=msg,60);tMs=Math.min(11000,Math.max(5200,msg.length*60));tHide()}
+const tClose=()=>{clearTimeout(tT);const t=$('toast'),inT=t.contains(document.activeElement);t.classList.remove('show');if(inT){let f=tPrev&&tPrev.isConnected&&tPrev!==document.body?tPrev:$('main');if(f===$('main')&&!f.hasAttribute('tabindex'))f.tabIndex=-1;f.focus({preventScroll:true})}};
+$('tx').addEventListener('click',tClose);['pointerenter','focusin'].forEach(ev=>$('toast').addEventListener(ev,()=>clearTimeout(tT)));['pointerleave','focusout'].forEach(ev=>$('toast').addEventListener(ev,tHide));
+function egg(k,msg){const fresh=!found.has(k);found.add(k);store.set('sgd-v4-eggs',[...found].join(','));toast((fresh?`Easter egg ${found.size}/5. `:'')+msg)}
+const captain=()=>egg('captain','“This is your captain speaking. We are cruising at 11 km, some 80 km below where the thermosphere begins, so thermospheric drag is the least of our worries.” (Photo from an airliner cockpit visit.)');
+let kc=0,kT;$('pimg').addEventListener('click',()=>{kc++;clearTimeout(kT);kT=setTimeout(()=>kc=0,1500);if(kc>=5){kc=0;captain()}});
+function flare(){const f=$('flash');if(!RM()){f.classList.add('on');setTimeout(()=>f.classList.remove('on'),160)}
+  egg('flare','Solar flare! Flares and coronal mass ejections heat the upper atmosphere, and the geomagnetic storms that CMEs trigger make drag jump within hours. In February 2022 a CME-driven storm helped bring down 38 newly launched Starlink satellites.')}
+function swim(){if(!RM())for(let i=0;i<36;i++){const b=document.createElement('div');b.className='bub';const z=8+Math.random()*26;
+    b.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--dx:${(Math.random()-.5)*80}px;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*1.5}s`;
+    document.body.appendChild(b);setTimeout(()=>b.remove(),9000)}
+  egg('swim','Swim mode! I swam competitively from 2010 to 2018 and qualified for the Spanish national championships.')}
+const ring=()=>{const f=$('flash');if(!RM()){f.classList.add('on');setTimeout(()=>f.classList.remove('on'),90)}egg('ring','Third contact! In the diamond-ring photo in Photos, the first bead of sunlight shines through a valley on the Moon’s edge, and the corona fades within seconds.')};
+let rc=0,rT;document.querySelector('.hero').addEventListener('click',e=>{if(e.target.closest('a,button,p,h1,.cred'))return;rc++;clearTimeout(rT);rT=setTimeout(()=>rc=0,1200);if(rc>=3){rc=0;ring()}});
+const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+
+/* ---------- console ---------- */
+const con=$('con'),out=$('out'),cmd=$('cmd'),hist=[];let hi=0,conOpener=null;
+function line(txt,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;out.appendChild(d);return d}
+function link(label,href,nt){const d=document.createElement('div'),a=document.createElement('a');a.href=href;a.textContent=label;if(nt){a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',label+' (opens in a new tab)')}d.appendChild(a);out.appendChild(d)}
+let F=null,fP=null;const loadF=()=>fP||(fP=(window.FORCING?Promise.resolve():load('shared/data/forcing.js')).catch(()=>{}).then(()=>{const r=window.FORCING&&window.FORCING.rows;F=r&&r.length?r:null}));
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ym=t=>{const y=Math.floor(t+1e-6),m=Math.max(0,Math.min(11,Math.floor((t-y)*12+1e-6)));return MN[m]+' '+y};
+const PUBLIC=['help','whoami','about','thesis','projects','open','solar','receiver','sky','cv','skills','languages','contact','f107','hint','date','clear'];
+const ALIAS={'f10.7':'f107',research:'thesis',resume:'cv',education:'cv',experience:'cv',email:'contact',mail:'contact',linkedin:'contact',github:'contact',photo:'sky',photos:'sky',astro:'sky',eclipse:'sky',hello:'whoami',hi:'whoami',who:'whoami',solarboard:'solar','solar-board':'solar',board:'solar',array:'receiver f107',captain:'knock',thermodense:'open thermodense',asterix:'open asterix',simulator:'open simulator',anonymiser:'open anonymiser'};
+const pad=(t,n)=>t+' '.repeat(Math.max(0,n-t.length));let hintN=0;
+const C=Object.assign(Object.create(null),{
+  help:()=>line('whoami  about  thesis  projects  open <name>  solar\nreceiver <c1|b1|part>  sky  cv  skills  languages\ncontact  f107  hint  date  clear'),
+  whoami:()=>{line(P.name,'c');line(P.tagline);line(P.short)},
+  about:()=>P.about.forEach(t=>line(t)),
+  thesis:()=>{line(T.title,'c');line(T.kind+'. '+T.advisors+'.');T.links.forEach(l=>link(l.label,l.href));const mn=v=>(v<0?'−':'')+Math.abs(v).toFixed(1);line(T.headline,'g');T.trends.forEach(r=>line('• '+r.label+' ('+r.span+'): '+(r.range?r.note.join('; '):mn(r.est)+'% per decade, 95% Newey–West interval '+mn(r.lo)+' to '+mn(r.hi))));line('• '+T.trendNote.slice(T.trendNote.indexOf("TU Delft's")));line('Findings:','g');T.findings.forEach(x=>line('• '+x));line(T.why);link('Research section','#research')},
+  projects:()=>{P.projects.forEach(p=>line(`${pad(p.id,12)} ${p.title}`));line('open <name> for details, e.g. open thermodense','g')},
+  open:a=>{a=a.toLowerCase();if(a==='solar-board'||a==='solar')return C.solar();if(!a)return line('usage: open <name>. Try: '+P.projects.map(p=>p.id).join(', '),'e');const p=P.projects.find(p=>p.id===a);if(!p)return line(`no project "${a}". Try: ${P.projects.map(p=>p.id).join(', ')}`,'e');line(p.title,'c');line(p.tag+' · '+p.year);line(p.text);if(p.stack)line('Stack: '+p.stack.join(' · '));if(p.href)link(p.href,p.href);if(p.href2)link(p.href2.label,p.href2.href)},
+  solar:()=>{line(SB.title,'c');line(SB.summary);line(SB.why);line('Open questions:','g');SB.questions.forEach(q=>line('• '+q.split('?')[0]+'?'));line('Try: receiver b1, or receiver front.','g');link('Solar board section','#solar')},
+  receiver:a=>{a=a.toLowerCase().trim();if(a==='c1'||a==='b1'){sbVariant(a);line(VAR[a],'g');return link('See it in 3D','#sb3d')}
+    const p=a&&PARTS.find(p=>p.id===a||p.label.toLowerCase().startsWith(a));if(p){if(part!==p.id)sbSelect(p.id);line(ptext(p));return link('See it in 3D','#sb3d')}line('usage: receiver c1 | b1 | '+PARTS.map(p=>p.id).join(' | '),'e')},
+  sky:()=>{[...P.photos,...P.skies2019.photos].forEach(f=>{line('• '+f.title+': '+f.text);link(f.title+' (full size)','shared/'+f.src,1)});line('• '+P.process.title+': '+P.process.camera);link('Photos section','#sky')},
+  cv:()=>{link('Europass CV (PDF)','shared/'+P.links.cv);line('Education','g');P.education.forEach(e=>line(`${pad(e.when,12)} ${e.what}, ${e.where}`));line('Experience','g');P.experience.forEach(e=>line(`${pad(e.when,12)} ${e.what}, ${e.where}`));line('Awards','g');P.awards.forEach(a=>line(`${pad(a.year,12)} ${a.text}`));line('Languages','g');C.languages();line('Skills','g');C.skills()},
+  skills:()=>P.skills.forEach(s=>line(s.group+': '+s.items.join(' · '))),
+  languages:()=>P.languages.forEach(l=>line(l.lang+': '+l.level)),
+  contact:()=>{line(P.seeking);link(P.links.email,'mailto:'+P.links.email);link('LinkedIn',P.links.linkedin);link('GitHub',P.links.github)},
+  f107:()=>{const w=line('Reading the solar data…','g');loadF().then(()=>{w.remove();if(!F)return line('The solar data file did not load.','e');const r=F[F.length-1];line(`F10.7, ${ym(r[0])} monthly mean: ${r[1]} sfu (adjusted to 1 AU). Ap: ${r[2]}.`);line('Sources: F10.7 from NRC and NRCan (Ottawa and Algonquin, then DRAO Penticton from 1991), Ap from GFZ Potsdam, both via CelesTrak.');scrollOut()})},
+  hint:()=>{const h={swim:'An old cheat code, typed anywhere on the page: ↑ ↑ ↓ ↓ ← → ← → B A (or type swim here).',captain:'The person in the About photo answers if you knock five times (or type knock here).',flare:'Type the name of our star into this console.',sudo:'Ask this console to hire me, with superuser powers.',ring:'The eclipse at the top of the page answers three quick clicks.'};
+    const left=EGGS.filter(k=>!found.has(k));left.length?line('hint: '+h[left[(hintN++)%left.length]],'g'):line('You found all five. Now you really should write to me.','g')},
+  date:()=>{loadF().then(()=>{line(F?`Data snapshot: solar data to ${ym(F[F.length-1][0])}; site content as of ${P.snapshot.label}.`:`Site content as of ${P.snapshot.label}.`);scrollOut()})},
+  clear:()=>{out.textContent=''},
+  ls:()=>line('about  thesis  cv  skills  languages  contact'),cat:a=>{a=a.toLowerCase();if(!a)return line('usage: cat <file>. Try ls.','e');return ['about','thesis','cv','skills','languages','contact'].includes(a)?C[a]():line('cat: '+a+': no such file. Try ls.','e')},
+  play:()=>line('No arcade on this page, but the Solar board unit turns: try receiver b1.','g'),
+  exit:()=>{line('There is no exit from low Earth orbit. Only drag, eventually.','g');setTimeout(()=>conClose(),900)},
+  knock:()=>{line('Knock, knock.','g');captain()},
+  sudo:a=>{if(/hire/i.test(a)){line('No password needed for this one. Here is the direct line:','g');link(P.links.email,'mailto:'+P.links.email);egg('sudo','sudo hire-me accepted. My inbox is open.')}else line('usage: sudo hire-me','e')},
+  sun:()=>{line('Look up.','g');flare()},
+  swim:()=>{line('Splash.','g');swim()},
+  ring:()=>{line('Third contact.','g');ring()},
+});
+let lastHead=null;const scrollOut=()=>{if(lastHead&&out.scrollHeight-lastHead.offsetTop>out.clientHeight)out.scrollTop=lastHead.offsetTop-8;else out.scrollTop=out.scrollHeight};
+function run(raw){const s=raw.trim();if(!s)return;const n0=out.children.length,head=line('$ '+s,'c');lastHead=head;hist.push(s);hi=hist.length;const [c,...rest]=s.split(/\s+/),a=rest.join(' ');
+  const k=c.toLowerCase(),pm=k.length>2?PUBLIC.filter(p=>p.startsWith(k)):[],al=(Object.hasOwn(ALIAS,k)&&ALIAS[k])||(pm.length===1?pm[0]:null);
+  if(/^rm\b/i.test(s))line('Nice try. This station is read-only.','e');
+  else if(Object.hasOwn(C,k))C[k](a);else if(al){line(`(showing ${al})`,'g');const [ac,...ar]=al.split(' ');C[ac](ar.join(' ')||a)}else line(`command not found: ${c}. Type help.`,'e');
+  scrollOut();const nl=[...out.children].slice(n0+1),cs=$('cstat');cs.textContent='';setTimeout(()=>cs.textContent=(k==='clear'||al==='clear')?'Console cleared.':nl.length<=2?nl.map(d=>d.textContent).join(' '):`${s}: ${nl.length} lines printed in the console output.`,50)}
+function conOpen(){if(!con.hidden){cmd.focus();return}conOpener=document.activeElement;con.hidden=false;if(!out.childElementCount){line(P.name+' · ground-station console','c');line('Type help for commands, or hint for the five easter eggs. Esc closes.','g')}cmd.focus();loadF()}
+function conClose(keep){if(con.hidden)return;con.hidden=true;if(keep)return;const f=conOpener&&conOpener.isConnected&&conOpener!==document.body?conOpener:$('conb');f.focus({preventScroll:true})}
+$('conb').addEventListener('click',conOpen);$('conx').addEventListener('click',()=>conClose());
+$('cform').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value=''});
+cmd.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hi>0){e.preventDefault();cmd.value=hist[--hi]}else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||''}});
+// In-page links from the console close it, so the section is not covered (the page's nav script moves focus).
+out.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)conClose(true)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('toast').classList.contains('show')){tClose();return}if(!con.hidden){conClose();return}}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+  if(e.key==='`'){e.preventDefault();conOpen();return}
+  const k=e.key.length===1?e.key.toLowerCase():e.key;kp=(k===KON[kp])?kp+1:(kp===2&&k===KON[0])?2:(k===KON[0]?1:0);
+  if(kp===KON.length){kp=0;swim()}
+});
+console.log('%cHi, fellow engineer.','font:bold 16px sans-serif;color:#ff5a3c','This page has a console of its own: press ` or use "Open the console" in the footer.');
+}
+</script>
+</body>
+</html>
